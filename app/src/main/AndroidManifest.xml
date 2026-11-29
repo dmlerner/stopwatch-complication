@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-feature android:name="android.hardware.type.watch" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- No activity, on purpose: the brief is that a tap never opens an app. -->
+    <application
+        android:label="Tap Stopwatch"
+        android:icon="@drawable/ic_stopwatch">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+
+        <service
+            android:name=".StopwatchService"
+            android:exported="true"
+            android:label="Tap stopwatch"
+            android:icon="@drawable/ic_stopwatch"
+            android:permission="com.google.android.wearable.permission.BIND_COMPLICATION_PROVIDER">
+            <intent-filter>
+                <action android:name="android.support.wearable.complications.ACTION_COMPLICATION_UPDATE_REQUEST" />
+            </intent-filter>
+            <meta-data android:name="android.support.wearable.complications.SUPPORTED_TYPES"
+                android:value="SHORT_TEXT" />
+            <!-- Data is pushed on taps only. -->
+            <meta-data android:name="android.support.wearable.complications.UPDATE_PERIOD_SECONDS"
+                android:value="0" />
+            <meta-data android:name="android.support.wearable.complications.SAFE_WATCH_FACES"
+                android:value="com.denseface" />
+        </service>
+
+        <receiver android:name=".TapReceiver" android:exported="false" />
+    </application>
+</manifest>
